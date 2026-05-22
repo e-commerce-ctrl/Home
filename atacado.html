@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atacado - SpaceCase</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/Copilot_20260422_130623.png" type="image/png">
+  <meta name="description" content="Compras em atacado com preços especiais, produção escalável e atendimento dedicado. SpaceCase brindes personalizados.">
+  <meta name="keywords" content="atacado brindes, compra em quantidade, brindes personalizados atacado, revenda brindes">
+  <meta name="author" content="SpaceCase">
+  <style>
+    .form-atacado {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 600px;
+      margin: 40px auto 0;
+    }
+    .form-atacado input,
+    .form-atacado textarea {
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--bg-card);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-atacado input:focus,
+    .form-atacado textarea:focus {
+      border-color: var(--primary);
+    }
+    .form-atacado textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-atacado .btn {
+      align-self: flex-start;
+    }
+  </style>
+</head>
+<body class="product-page">
+
+  <header id="header">
+    <div class="top-header">
+      <div class="logo"><img src="img/logo2.png" alt="SpaceCase"></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="menu" id="menu">
+      <a href="index.html">Início</a>
+      <div class="dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Produtos ▾</a>
+        <div class="dropdown-content">
+          <a href="caderno.html">Cadernos</a>
+          <a href="capas.html">Capas</a>
+          <a href="garrafas.html">Garrafas</a>
+          <a href="copos.html">Copo 473 ml</a>
+          <a href="copos-1200ml.html">Copo 1200 ml</a>
+          <a href="cuia.html">Cuias</a>
+          <a href="caneta.html">Canetas</a>
+        </div>
+      </div>
+      <a href="kits.html">Brindes</a>
+      <a href="blog.html">Blog</a>
+      <a href="atacado.html">Atacado</a>
+    </nav>
+  </header>
+
+  <section class="section animate">
+    <h2>Receba sua Cotação</h2>
+    <p>Preencha o formulário e entraremos em contato com as melhores condições para o seu pedido.</p>
+    <div class="form-atacado" id="formAtacado">
+      <input type="text" id="nome" placeholder="Seu nome" required>
+      <input type="email" id="email" placeholder="Seu e-mail" required>
+      <input type="tel" id="celular" placeholder="Seu celular" required>
+      <input type="number" id="quantidade" placeholder="Quantidade desejada" required>
+      <input type="text" id="produto" placeholder="Produto desejado" required>
+      <textarea id="descricao" placeholder="Descreva seu pedido (opcional)"></textarea>
+      <button type="button" class="btn" onclick="enviarWhatsApp()">Enviar para WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="animate">Atacado com condições especiais</h2>
+    <div class="blog">
+      <div class="card animate">
+        <h3>Preços competitivos</h3>
+        <p>Descontos por volume para compras maiores e revendas.</p>
+      </div>
+      <div class="card animate">
+        <h3>Produção escalável</h3>
+        <p>Capacidade para atender grandes demandas com prazos claros.</p>
+      </div>
+      <div class="card animate">
+        <h3>Atendimento dedicado</h3>
+        <p>Consultoria para montar pedidos alinhados ao seu negócio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta animate">
+    <div class="container">
+      <h2>Fale com um consultor</h2>
+      <a href="https://wa.link/h6nzv0" target="_blank" class="btn">Solicitar Orçamento</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 - SpaceCase</p>
+    <p>Desenvolvido por <strong class="criadores">Dilson Rodrigues</strong> • Design por <strong class="criadores">João Herbet</strong></p>
+  </footer>
+
+<div class="whatsapp-container">
+    <div class="chat-bubble1" id="chatBubble">
+      <div class="typing-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <a href="https://wa.link/h6nzv0" target="_blank" class="whatsapp" id="whatsappBtn">
+      <img src="img/whats.png" alt="WhatsApp">
+    </a>
+    <span class="badge" id="badge">1</span>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function enviarWhatsApp() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const celular = document.getElementById('celular').value.trim();
+      const quantidade = document.getElementById('quantidade').value.trim();
+      const produto = document.getElementById('produto').value.trim();
+      const descricao = document.getElementById('descricao').value.trim();
+
+      if (!nome || !email || !celular || !quantidade || !produto) {
+        alert('Por favor, preencha todos os campos obrigatórios.');
+        return;
+      }
+
+      const msg = `Olá! Gostaria de um orçamento:%0A%0A*Nome:* ${nome}%0A*E-mail:* ${email}%0A*Celular:* ${celular}%0A*Produto:* ${produto}%0A*Quantidade:* ${quantidade}%0A*Descrição:* ${descricao || 'Não informada'}`;
+      window.open(`https://wa.me/55?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>

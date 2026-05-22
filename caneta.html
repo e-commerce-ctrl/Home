@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canetas Personalizadas - SpaceCase</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <link rel="icon" href="img/Copilot_20260422_130623.png" type="image/png">
+  <meta name="description" content="Canetas personalizadas para eventos, empresas e brindes corporativos. Personalização de alta qualidade.">
+  <meta name="keywords" content="canetas personalizadas, brindes corporativos, canetas promocionais, canetas para empresas">
+  <meta name="author" content="SpaceCase">
+</head>
+<body class="product-page">
+
+  <header id="header">
+    <div class="top-header">
+      <div class="logo"><img src="img/logo2.png" alt="SpaceCase"></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="menu" id="menu">
+      <a href="index.html">Início</a>
+      <div class="dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Produtos ▾</a>
+        <div class="dropdown-content">
+          <a href="caderno.html">Cadernos</a>
+          <a href="capas.html">Capas</a>
+          <a href="garrafas.html">Garrafas</a>
+          <a href="copos.html">Copo 473 ml</a>
+          <a href="copos-1200ml.html">Copo 1200 ml</a>
+          <a href="cuia.html">Cuias</a>
+          <a href="caneta.html">Canetas</a>
+        </div>
+      </div>
+      <a href="kits.html">Brindes</a>
+      <a href="blog.html">Blog</a>
+      <a href="atacado.html">Atacado</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 class="animate">Canetas Personalizadas</h1>
+      <p class="animate">Fortaleça sua marca no dia a dia com canetas personalizadas de alta qualidade.</p>
+      <a href="https://wa.link/h6nzv0" target="_blank" class="btn animate">Solicitar Orçamento</a>
+    </div>
+    <div class="hero-media">
+      <model-viewer
+        src="img/caneta.glb"
+        alt="Caneta 3D"
+        auto-rotate
+        camera-controls
+        shadow-intensity="1"
+        exposure="1"
+        style="width:100%; max-width:420px; height:420px; border-radius:20px;">
+      </model-viewer>
+  </section>
+
+  <section class="section section-sizes animate">
+    <h2>Modelos Disponiveis</h2>
+    <p>Canetas personalizadas em tamanho prático para eventos, empresas, escolas e brindes promocionais.</p>
+    <div class="sizes-grid">
+      <div class="size-card">
+        <span class="eyebrow">Formato ideal</span>
+        <h3>Caneta personalizada padrão</h3>
+        <ul class="size-list">
+          <li><strong>Tamanho prático</strong> — leve, confortável e fácil de distribuir em kits, eventos e ações promocionais.</li>
+          <li><strong>Uso diário</strong> — ideal para escritórios, recepções, escolas, faculdades e atendimento ao cliente.</li>
+          <li><strong>Personalização</strong> — espaço perfeito para aplicar nomes, logos, frases e artes da sua marca.</li>
+        </ul>
+        <p>Um brinde compacto, útil e com ótima presença para deixar sua marca sempre por perto.</p>
+      </div>
+      <div class="size-image-wrapper">
+        <img src="img/caneta/canetastamanho.png" alt="Canetas personalizadas em tamanho padrão" class="size-image">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="animate">Diferenciais</h2>
+    <div class="blog">
+      <div class="card animate">
+        <h3>Caneta Cristal</h3>
+        <img src="img/caneta/CANETAS.png"> 
+        <p>Modelo leve e versátil, com visual transparente para destacar sua personalização.</p>
+      </div>
+      <div class="card animate">
+        <h3>Caneta Afeto</h3>
+        <img src="img/caneta/Cópia_de_segurança_de_caneta coração.png" alt="Caneta personalizada modelo Afeto">
+        <p>Opção delicada e charmosa para lembranças, eventos especiais e brindes criativos.</p>
+      </div>
+      <div class="card animate">
+        <h3>Caneta Metal</h3>
+        <img src="img/caneta/CANETAS.png"> 
+        <p>Acabamento mais sofisticado para kits corporativos, clientes e presentes profissionais.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta animate">
+    <div class="container">
+      <h2>Peça agora</h2>
+      <a href="https://wa.link/h6nzv0" target="_blank" class="btn">Solicitar Orçamento</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 - SpaceCase</p>
+    <p>Desenvolvido por <strong class="criadores">Dilson Rodrigues</strong> • Design por <strong class="criadores">João Herbet</strong></p>
+  </footer>
+
+<div class="whatsapp-container">
+    <div class="chat-bubble1" id="chatBubble">
+      <div class="typing-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <a href="https://wa.link/h6nzv0" target="_blank" class="whatsapp" id="whatsappBtn">
+      <img src="img/whats.png" alt="WhatsApp">
+    </a>
+    <span class="badge" id="badge">1</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
