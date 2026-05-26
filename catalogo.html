@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Premium - SpaceCase</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/Copilot_20260422_130623.png" type="image/png">
+  <meta name="description" content="Catálogo completo de produtos personalizados SpaceCase: copos, garrafas, cadernos, capas, cuias, canetas e kits premium.">
+  <meta name="keywords" content="catálogo brindes personalizados, copos, garrafas, cadernos, capas, kits, SpaceCase">
+  <meta name="author" content="SpaceCase">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CATÁLOGO PREMIUM ===== */
+
+    /* Hero do catálogo */
+    .catalogo-hero {
+      background: linear-gradient(135deg, #1E1B4B 0%, #312e81 40%, #4c1d95 70%, #6d28d9 100%);
+      color: white;
+      padding: 100px 20px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalogo-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(139,92,246,0.3) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(236,72,153,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .catalogo-hero .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .catalogo-hero .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+
+    .catalogo-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .catalogo-hero .badge-premium {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .catalogo-hero .badge-premium::before {
+      content: '✦';
+      color: #f59e0b;
+    }
+
+    .catalogo-hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .catalogo-hero h1 span {
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .catalogo-hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .catalogo-hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ===== FILTROS ===== */
+    .catalogo-filtros {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .filtros-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filtros-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .filtro-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .filtro-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filtro-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 12px rgba(139,92,246,0.35);
+    }
+
+    /* ===== GRID CATÁLOGO ===== */
+    .catalogo-section {
+      padding: 80px 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .catalogo-section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .catalogo-section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .catalogo-section-header h2 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .catalogo-section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 400px;
+    }
+
+    .ver-mais-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: gap 0.2s ease;
+    }
+
+    .ver-mais-link:hover { gap: 10px; }
+    .ver-mais-link::after { content: '→'; }
+
+    /* ===== PRODUTO CARD PREMIUM ===== */
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .produto-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .produto-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(139,92,246,0.15), 0 10px 20px rgba(0,0,0,0.08);
+      border-color: rgba(139,92,246,0.3);
+    }
+
+    .produto-card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-novo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+
+    .badge-popular {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+
+    .badge-premium {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .produto-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      padding: 24px;
+      transition: transform 0.4s ease;
+    }
+
+    .produto-card:hover .produto-card-img {
+      transform: scale(1.05);
+    }
+
+    .produto-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .produto-card-categoria {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .produto-card-nome {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .produto-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .produto-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .produto-card-footer {
+      padding: 0 24px 24px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-card {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139,92,246,0.35);
+    }
+
+    .btn-card-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-card-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ===== CARD DESTAQUE (WIDE) ===== */
+    .produto-card-wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .produto-card-wide .produto-card-img {
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .produto-card-wide .produto-card-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ===== SEPARADOR DE CATEGORIA ===== */
+    .categoria-divider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 60px 0 40px;
+    }
+
+    .categoria-divider::before,
+    .categoria-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .categoria-divider-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* ===== BANNER INTERMEDIÁRIO ===== */
+    .catalogo-banner {
+      background: linear-gradient(135deg, #1E1B4B, #4c1d95);
+      border-radius: 28px;
+      padding: 60px 48px;
+      margin: 60px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .catalogo-banner::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(139,92,246,0.3), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .catalogo-banner::after {
+      content: '';
+      position: absolute;
+      left: 30%;
+      bottom: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(236,72,153,0.2), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .catalogo-banner-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .catalogo-banner-text h3 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .catalogo-banner-text p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      max-width: 480px;
+    }
+
+    .catalogo-banner-action {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .btn-banner {
+      background: white;
+      color: var(--primary);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-banner:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ===== SHOWCASE ESPECIAL ===== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .showcase-card-main {
+      background: linear-gradient(135deg, #1E1B4B, #312e81);
+      border-radius: 24px;
+      padding: 40px 32px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-card-main::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .showcase-card-main img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      margin: 20px 0;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+    }
+
+    .showcase-card-main h3 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      position: relative;
+      z-index: 2;
+    }
+
+    .showcase-card-main p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+      margin: 8px 0 20px;
+    }
+
+    .showcase-card-main .btn-card {
+      background: white;
+      color: var(--primary);
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      padding: 12px 24px;
+    }
+
+    .showcase-card-side {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .showcase-card-side:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(139,92,246,0.12);
+      border-color: rgba(139,92,246,0.3);
+    }
+
+    .showcase-card-side img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background: var(--bg-light);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .showcase-card-side h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .showcase-card-side p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* ===== KITS SECTION ===== */
+    .kits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .kit-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .kit-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(139,92,246,0.12);
+      border-color: rgba(139,92,246,0.3);
+    }
+
+    .kit-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      padding: 24px;
+    }
+
+    .kit-card-body {
+      padding: 24px;
+    }
+
+    .kit-card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .kit-card-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .kit-itens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .kit-item-tag {
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(236,72,153,0.08));
+      border: 1px solid rgba(139,92,246,0.2);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    /* ===== CORES SECTION ===== */
+    .cores-section {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 28px;
+      padding: 60px 48px;
+      margin: 60px 0;
+      text-align: center;
+    }
+
+    .cores-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .cores-section p {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .paleta-premium {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cor-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .cor-item:hover { transform: translateY(-4px); }
+
+    .cor-circulo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 3px solid white;
+      transition: all 0.2s ease;
+    }
+
+    .cor-item:hover .cor-circulo {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .cor-nome {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== PROCESSO ===== */
+    .processo-section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .processo-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .processo-section > p {
+      color: var(--text-muted);
+      margin-bottom: 60px;
+    }
+
+    .processo-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .processo-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      z-index: 0;
+    }
+
+    .step-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 20px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(139,92,246,0.1);
+      border-color: rgba(139,92,246,0.3);
+    }
+
+    .step-number {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: white;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(139,92,246,0.35);
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== DEPOIMENTOS ===== */
+    .depoimentos-section {
+      background: linear-gradient(135deg, #1E1B4B, #312e81);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .depoimentos-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .depoimentos-section > p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 48px;
+    }
+
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .depoimento-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    .depoimento-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+
+    .depoimento-stars {
+      color: #f59e0b;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .depoimento-texto {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .depoimento-autor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .depoimento-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .depoimento-info strong {
+      display: block;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .depoimento-info span {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.78rem;
+    }
+
+    /* ===== CTA FINAL ===== */
+    .catalogo-cta-final {
+      padding: 100px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .catalogo-cta-final h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .catalogo-cta-final h2 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .catalogo-cta-final p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== EYEBROW ===== */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* ===== ANIMAÇÕES ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 1024px) {
+      .showcase-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .showcase-card-main {
+        grid-column: span 2;
+        min-height: 300px;
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
+      }
+      .showcase-card-main img {
+        max-width: 200px;
+        margin: 0;
+      }
+      .processo-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .processo-steps::before { display: none; }
+      .kits-grid { grid-template-columns: repeat(2, 1fr); }
+      .depoimentos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .catalogo-hero { padding: 80px 20px 60px; }
+      .catalogo-hero-stats { gap: 28px; }
+      .catalogo-banner {
+        grid-template-columns: 1fr;
+        padding: 40px 28px;
+        text-align: center;
+      }
+      .catalogo-banner-action { text-align: center; }
+      .showcase-grid { grid-template-columns: 1fr; }
+      .showcase-card-main { grid-column: span 1; flex-direction: column; }
+      .kits-grid { grid-template-columns: 1fr; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+      .processo-steps { grid-template-columns: 1fr 1fr; }
+      .produto-card-wide { grid-column: span 1; grid-template-columns: 1fr; }
+      .cores-section { padding: 40px 20px; }
+      .catalogo-section { padding: 60px 20px; }
+      .filtros-inner { gap: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .processo-steps { grid-template-columns: 1fr; }
+      .catalogo-hero h1 { font-size: 2.2rem; }
+      .stat-item strong { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body class="product-page">
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="top-header">
+      <div class="logo"><img src="img/logo2.png" alt="SpaceCase"></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <nav class="menu" id="menu">
+      <a href="index.html">Início</a>
+      <div class="dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Produtos ▾</a>
+        <div class="dropdown-content">
+          <a href="caderno.html">Cadernos</a>
+          <a href="capas.html">Capas</a>
+          <a href="garrafas.html">Garrafas</a>
+          <a href="copos.html">Copo 473 ml</a>
+          <a href="copos-1200ml.html">Copo 1200 ml</a>
+          <a href="cuia.html">Cuias</a>
+          <a href="caneta.html">Canetas</a>
+        </div>
+      </div>
+      <a href="kits.html">Brindes</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="blog.html">Blog</a>
+      <a href="atacado.html">Atacado</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="catalogo-hero">
+    <div class="particles" id="particles"></div>
+    <div class="catalogo-hero-content">
+      <div class="badge-premium">Catálogo Oficial 2026</div>
+      <h1>Produtos <span>Premium</span><br>para sua Marca</h1>
+      <p>Explore nossa linha completa de brindes personalizados com acabamento de alto padrão, entrega ágil e design exclusivo.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="#produtos" class="btn" style="background:white; color:var(--primary); font-weight:800;">Ver Catálogo</a>
+        <a href="atacado.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:white;">Solicitar Orçamento</a>
+      </div>
+      <div class="catalogo-hero-stats">
+        <div class="stat-item">
+          <strong>7+</strong>
+          <span>Categorias</span>
+        </div>
+        <div class="stat-item">
+          <strong>100%</strong>
+          <span>Personalizado</span>
+        </div>
+        <div class="stat-item">
+          <strong>Premium</strong>
+          <span>Acabamento</span>
+        </div>
+        <div class="stat-item">
+          <strong>Rápido</strong>
+          <span>Entrega</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILTROS ===== -->
+  <div class="catalogo-filtros" id="produtos">
+    <div class="filtros-inner">
+      <span class="filtros-label">Filtrar:</span>
+      <button class="filtro-btn active" onclick="filtrar(this, 'todos')">Todos</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'copos')">Copos</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'garrafas')">Garrafas</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'cadernos')">Cadernos</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'capas')">Capas</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'kits')">Kits</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'outros')">Outros</button>
+    </div>
+  </div>
+
+  <!-- ===== SHOWCASE DESTAQUE ===== -->
+  <div class="catalogo-section">
+    <div class="catalogo-section-header fade-up">
+      <div>
+        <span class="eyebrow">Destaques da coleção</span>
+        <h2>Os mais <span>procurados</span></h2>
+      </div>
+      <p>Produtos com maior saída e avaliação dos nossos clientes.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- Card principal -->
+      <div class="showcase-card-main fade-up" data-categoria="garrafas">
+        <div>
+          <span class="eyebrow" style="color:rgba(255,255,255,0.6)">Mais vendida</span>
+          <h3>Garrafa Personalizada</h3>
+          <p>De 350 ml a 1000 ml com impressão total e acabamento premium. Ideal para academias, eventos e brindes corporativos.</p>
+          <a href="garrafas.html" class="btn-card" style="display:inline-block; padding:12px 24px; border-radius:14px; text-decoration:none; font-weight:700; font-size:0.85rem; background:white; color:var(--primary);">Ver Garrafas</a>
+        </div>
+        <img src="img/garrafas/garrafa holográfica com efeito no fundo.png" alt="Garrafa holográfica personalizada">
+      </div>
+
+      <!-- Card lateral 1 -->
+      <div class="showcase-card-side fade-up" data-categoria="copos">
+        <span class="produto-card-badge badge-popular" style="position:relative; top:auto; left:auto; display:inline-block; margin-bottom:4px;">Popular</span>
+        <img src="img/COPOS 473.png" alt="Copo 473ml personalizado">
+        <h3>Copo 473 ml</h3>
+        <p>Versátil e prático para festas, eventos e brindes com personalização completa.</p>
+        <a href="copos.html" class="btn-card">Ver Copos</a>
+      </div>
+
+      <!-- Card lateral 2 -->
+      <div class="showcase-card-side fade-up" data-categoria="cadernos">
+        <span class="produto-card-badge badge-novo" style="position:relative; top:auto; left:auto; display:inline-block; margin-bottom:4px;">Novo</span>
+        <img src="img/CADERNOS INICIAL.png" alt="Caderno personalizado">
+        <h3>Cadernos & Planners</h3>
+        <p>Layouts exclusivos para escolas, marcas e eventos corporativos com capa personalizada.</p>
+        <a href="caderno.html" class="btn-card">Ver Cadernos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TODOS OS PRODUTOS ===== -->
+  <div class="catalogo-section" style="padding-top:0;">
+
+    <!-- COPOS -->
+    <div class="categoria-divider" data-grupo="copos">
+      <div class="categoria-divider-label">Copos</div>
+    </div>
+
+    <div class="produtos-grid">
+      <div class="produto-card fade-up" data-categoria="copos">
+        <span class="produto-card-badge badge-popular">Popular</span>
+        <img src="img/COPOS 473.png" alt="Copo 473ml" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Copos</span>
+          <h3 class="produto-card-nome">Copo Personalizado 473 ml</h3>
+          <p class="produto-card-desc">Copo versátil com personalização total. Ideal para festas, eventos, bares e brindes com alta durabilidade.</p>
+          <div class="produto-card-tags">
+            <span class="tag">473 ml</span>
+            <span class="tag">Personalizado</span>
+            <span class="tag">Eventos</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="copos.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="copos">
+        <span class="produto-card-badge badge-premium">Premium</span>
+        <img src="img/12000m.png" alt="Copo 1200ml" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Copos</span>
+          <h3 class="produto-card-nome">Copo 1200 ml</h3>
+          <p class="produto-card-desc">Copo grande com design exclusivo e acabamento de alto impacto visual. Perfeito para quem quer se destacar.</p>
+          <div class="produto-card-tags">
+            <span class="tag">1200 ml</span>
+            <span class="tag">Grande</span>
+            <span class="tag">Impacto</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="copos-1200ml.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="copos">
+        <img src="img/COPOBRANCO.png" alt="Copo branco personalizado" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Copos</span>
+          <h3 class="produto-card-nome">Copo com Abridor</h3>
+          <p class="produto-card-desc">Copo com abridor personalizado integrado. Funcional e estiloso para eventos e festas.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Abridor</span>
+            <span class="tag">Funcional</span>
+            <span class="tag">Festas</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="copos.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GARRAFAS -->
+    <div class="categoria-divider" data-grupo="garrafas">
+      <div class="categoria-divider-label">Garrafas</div>
+    </div>
+
+    <div class="produtos-grid">
+      <div class="produto-card fade-up" data-categoria="garrafas">
+        <span class="produto-card-badge badge-popular">Mais vendida</span>
+        <img src="img/garrafas/garrafa holográfica com efeito no fundo.png" alt="Garrafa holográfica" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Garrafas</span>
+          <h3 class="produto-card-nome">Garrafa Holográfica</h3>
+          <p class="produto-card-desc">Design holográfico que chama atenção e combina com qualquer identidade visual. Efeito único e marcante.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Holográfica</span>
+            <span class="tag">Exclusiva</span>
+            <span class="tag">Premium</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="garrafas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="garrafas">
+        <img src="img/garrafas/garrafa fresh 350ml sem fundo.png" alt="Garrafa Fresh 350ml" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Garrafas</span>
+          <h3 class="produto-card-nome">Garrafa Fresh 350 ml</h3>
+          <p class="produto-card-desc">Compacta e portátil, perfeita para brindes e eventos menores. Acabamento interno de alta qualidade.</p>
+          <div class="produto-card-tags">
+            <span class="tag">350 ml</span>
+            <span class="tag">Compacta</span>
+            <span class="tag">Portátil</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="garrafas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="garrafas">
+        <span class="produto-card-badge badge-novo">Novo</span>
+        <img src="img/garrafas/garrafa owala sem fundo.png" alt="Garrafa Owala" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Garrafas</span>
+          <h3 class="produto-card-nome">Garrafa Owala</h3>
+          <p class="produto-card-desc">Design moderno e funcional. Disponível em múltiplos tamanhos para atender todos os públicos.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Owala</span>
+            <span class="tag">Moderna</span>
+            <span class="tag">Multi-tamanho</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="garrafas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="garrafas">
+        <img src="img/GARRAFA TAMANHOS.png" alt="Garrafas em vários tamanhos" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Garrafas</span>
+          <h3 class="produto-card-nome">Linha Completa de Garrafas</h3>
+          <p class="produto-card-desc">De 350 ml a 1000 ml. Todos os tamanhos com personalização de alta qualidade e entrega rápida.</p>
+          <div class="produto-card-tags">
+            <span class="tag">350–1000 ml</span>
+            <span class="tag">Todos tamanhos</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="garrafas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER INTERMEDIÁRIO -->
+    <div class="catalogo-banner fade-up">
+      <div class="catalogo-banner-text">
+        <h3>Precisa de grande quantidade?</h3>
+        <p>Temos condições especiais para pedidos em atacado. Fale com nossa equipe e receba um orçamento personalizado para o seu evento ou empresa.</p>
+      </div>
+      <div class="catalogo-banner-action">
+        <a href="atacado.html" class="btn-banner">Solicitar Atacado</a>
+      </div>
+    </div>
+
+    <!-- CADERNOS -->
+    <div class="categoria-divider" data-grupo="cadernos">
+      <div class="categoria-divider-label">Cadernos & Planners</div>
+    </div>
+
+    <div class="produtos-grid">
+      <div class="produto-card fade-up" data-categoria="cadernos">
+        <span class="produto-card-badge badge-popular">Popular</span>
+        <img src="img/CADERNOS INICIAL.png" alt="Cadernos personalizados" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Cadernos</span>
+          <h3 class="produto-card-nome">Caderno Personalizado</h3>
+          <p class="produto-card-desc">Layouts personalizados para escolas, marcas e eventos corporativos. Capa com impressão total.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Capa personalizada</span>
+            <span class="tag">Corporativo</span>
+            <span class="tag">Escolar</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="caderno.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="cadernos">
+        <img src="img/PAG CADERNO.png" alt="Planner personalizado" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Cadernos</span>
+          <h3 class="produto-card-nome">Planner Personalizado</h3>
+          <p class="produto-card-desc">Planejadores com layout exclusivo, ideal para organização pessoal e corporativa com identidade visual da marca.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Planner</span>
+            <span class="tag">Organização</span>
+            <span class="tag">Exclusivo</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="caderno.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPAS -->
+    <div class="categoria-divider" data-grupo="capas">
+      <div class="categoria-divider-label">Capas para Celular</div>
+    </div>
+
+    <div class="produtos-grid">
+      <div class="produto-card fade-up" data-categoria="capas">
+        <span class="produto-card-badge badge-novo">Novo</span>
+        <img src="img/Capas/CAPA 1.png" alt="Capa personalizada" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Capas</span>
+          <h3 class="produto-card-nome">Capa Personalizada</h3>
+          <p class="produto-card-desc">Capas para celulares com impressão de alta definição. Proteção com estilo e identidade visual exclusiva.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Alta definição</span>
+            <span class="tag">Proteção</span>
+            <span class="tag">Exclusiva</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="capas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="capas">
+        <img src="img/Capas/CAPA 2.png" alt="Capa personalizada 2" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Capas</span>
+          <h3 class="produto-card-nome">Capa Premium</h3>
+          <p class="produto-card-desc">Design premium com acabamento fosco ou brilhante. Compatível com os principais modelos do mercado.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Fosco</span>
+            <span class="tag">Brilhante</span>
+            <span class="tag">Premium</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="capas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="capas">
+        <img src="img/Capas/CAPA TRANSPARENTE.png" alt="Capa transparente" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Capas</span>
+          <h3 class="produto-card-nome">Capa Transparente</h3>
+          <p class="produto-card-desc">Capa transparente com personalização discreta. Mostra o design original do celular com toque único.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Transparente</span>
+            <span class="tag">Discreta</span>
+            <span class="tag">Elegante</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="capas.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTROS -->
+    <div class="categoria-divider" data-grupo="outros">
+      <div class="categoria-divider-label">Cuias & Canetas</div>
+    </div>
+
+    <div class="produtos-grid">
+      <div class="produto-card fade-up" data-categoria="outros">
+        <img src="img/CUIA.png" alt="Cuia personalizada" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Cuias</span>
+          <h3 class="produto-card-nome">Cuia Personalizada</h3>
+          <p class="produto-card-desc">Cuias com personalização exclusiva para chimarrão. Perfeita para brindes regionais e eventos gaúchos.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Chimarrão</span>
+            <span class="tag">Regional</span>
+            <span class="tag">Brinde</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="cuia.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="outros">
+        <img src="img/caneta/CANETAS.png" alt="Canetas personalizadas" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Canetas</span>
+          <h3 class="produto-card-nome">Canetas Personalizadas</h3>
+          <p class="produto-card-desc">Canetas com impressão de logo e nome. Brinde clássico e funcional para eventos e empresas.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Logo</span>
+            <span class="tag">Corporativo</span>
+            <span class="tag">Funcional</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="caneta.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+
+      <div class="produto-card fade-up" data-categoria="outros">
+        <img src="img/CANETA azul claro APRESENTAÇÃO.png" alt="Caneta azul" class="produto-card-img">
+        <div class="produto-card-body">
+          <span class="produto-card-categoria">Canetas</span>
+          <h3 class="produto-card-nome">Caneta Premium Colorida</h3>
+          <p class="produto-card-desc">Canetas coloridas com acabamento premium. Disponíveis em diversas cores para combinar com sua marca.</p>
+          <div class="produto-card-tags">
+            <span class="tag">Colorida</span>
+            <span class="tag">Premium</span>
+            <span class="tag">Várias cores</span>
+          </div>
+        </div>
+        <div class="produto-card-footer">
+          <a href="caneta.html" class="btn-card">Ver Produto</a>
+          <a href="https://wa.link/h6nzv0" target="_blank" class="btn-card-outline">Orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- KITS -->
+    <div class="categoria-divider" data-grupo="kits">
+      <div class="categoria-divider-label">Kits Completos</div>
+    </div>
+
+    <div class="kits-grid">
+      <div class="kit-card fade-up" data-categoria="kits">
+        <img src="img/KIT PRETO 01.png" alt="Kit corporativo" class="kit-card-img">
+        <div class="kit-card-body">
+          <h3>Kit Corporativo</h3>
+          <p>Combinação perfeita para eventos empresariais e brindes corporativos de alto padrão.</p>
+          <div class="kit-itens">
+            <span class="kit-item-tag">Caderno</span>
+            <span class="kit-item-tag">Caneta</span>
+            <span class="kit-item-tag">Garrafa</span>
+          </div>
+          <a href="kits.html" class="btn-card">Ver Kit</a>
+        </div>
+      </div>
+
+      <div class="kit-card fade-up" data-categoria="kits">
+        <img src="img/cadernogarrafas.png" alt="Kit estudante" class="kit-card-img">
+        <div class="kit-card-body">
+          <h3>Kit Estudante</h3>
+          <p>Combinação ideal para estudantes e eventos acadêmicos com produtos de qualidade.</p>
+          <div class="kit-itens">
+            <span class="kit-item-tag">Caderno</span>
+            <span class="kit-item-tag">Garrafa</span>
+          </div>
+          <a href="kits.html" class="btn-card">Ver Kit</a>
+        </div>
+      </div>
+
+      <div class="kit-card fade-up" data-categoria="kits">
+        <img src="img/kit3.png" alt="Kit festa" class="kit-card-img">
+        <div class="kit-card-body">
+          <h3>Kit Festa</h3>
+          <p>Tudo que você precisa para uma festa inesquecível com produtos personalizados.</p>
+          <div class="kit-itens">
+            <span class="kit-item-tag">Copo</span>
+            <span class="kit-item-tag">Caneta</span>
+            <span class="kit-item-tag">Garrafa</span>
+          </div>
+          <a href="kits.html" class="btn-card">Ver Kit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PALETA DE CORES ===== -->
+  <div style="max-width:1280px; margin:0 auto; padding:0 20px;">
+    <div class="cores-section fade-up">
+      <span class="eyebrow">Personalização total</span>
+      <h2>Escolha sua cor</h2>
+      <p>Todos os produtos disponíveis em uma ampla paleta de cores para combinar com sua marca.</p>
+      <div class="paleta-premium">
+        <div class="cor-item"><div class="cor-circulo" style="background:#FF5A5F;"></div><span class="cor-nome">Vermelho</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#3B82F6;"></div><span class="cor-nome">Azul</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#10B981;"></div><span class="cor-nome">Verde</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#F59E0B;"></div><span class="cor-nome">Amarelo</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#8B5CF6;"></div><span class="cor-nome">Roxo</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#EC4899;"></div><span class="cor-nome">Rosa</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#F97316;"></div><span class="cor-nome">Laranja</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#1E1B4B;"></div><span class="cor-nome">Marinho</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#FFFFFF; border:2px solid #e2e8f0;"></div><span class="cor-nome">Branco</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#1F2937;"></div><span class="cor-nome">Preto</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);"></div><span class="cor-nome">Holográfico</span></div>
+        <div class="cor-item"><div class="cor-circulo" style="background:#6EE7B7;"></div><span class="cor-nome">Menta</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROCESSO ===== -->
+  <div class="processo-section">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Do pedido à entrega</h2>
+    <p>Processo simples e rápido para você receber seus produtos personalizados com qualidade garantida.</p>
+    <div class="processo-steps">
+      <div class="step-card fade-up">
+        <div class="step-number">1</div>
+        <h3>Escolha o produto</h3>
+        <p>Selecione o produto ideal para seu evento, empresa ou brinde no nosso catálogo.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-number">2</div>
+        <h3>Envie sua arte</h3>
+        <p>Mande seu logo, arte ou ideia. Nossa equipe cuida de todo o processo de personalização.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-number">3</div>
+        <h3>Aprovação</h3>
+        <p>Você aprova a arte final antes da produção começar. Sem surpresas.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-number">4</div>
+        <h3>Entrega rápida</h3>
+        <p>Produção ágil e entrega para todo o Brasil. Seu produto chega no prazo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DEPOIMENTOS ===== -->
+  <div class="depoimentos-section">
+    <span class="eyebrow" style="color:rgba(255,255,255,0.5)">O que dizem nossos clientes</span>
+    <h2>Avaliações reais</h2>
+    <p>Clientes satisfeitos em todo o Brasil com nossos produtos personalizados.</p>
+    <div class="depoimentos-grid">
+      <div class="depoimento-card fade-up">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Os copos ficaram incríveis! Qualidade muito acima do esperado e entrega super rápida. Recomendo demais para quem precisa de brindes para eventos."</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">A</div>
+          <div class="depoimento-info">
+            <strong>Ana Paula</strong>
+            <span>Organizadora de eventos</span>
+          </div>
+        </div>
+      </div>
+      <div class="depoimento-card fade-up">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Pedi as garrafas para o evento da empresa e todos adoraram. A personalização ficou perfeita, com as cores exatas da nossa marca. Voltarei a comprar!"</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">R</div>
+          <div class="depoimento-info">
+            <strong>Ricardo Mendes</strong>
+            <span>Gerente de Marketing</span>
+          </div>
+        </div>
+      </div>
+      <div class="depoimento-card fade-up">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Os cadernos personalizados para a formatura ficaram lindos! Cada detalhe foi cuidado com muito carinho. A SpaceCase superou todas as expectativas."</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">M</div>
+          <div class="depoimento-info">
+            <strong>Mariana Costa</strong>
+            <span>Formanda de Direito</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CTA FINAL ===== -->
+  <div class="catalogo-cta-final">
+    <span class="eyebrow">Pronto para começar?</span>
+    <h2>Crie seus brindes<br><span>personalizados hoje</span></h2>
+    <p>Fale com nossa equipe pelo WhatsApp e receba um orçamento rápido e sem compromisso.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.link/h6nzv0" target="_blank" class="btn">Solicitar Orçamento</a>
+      <a href="atacado.html" class="btn btn-outline">Ver Atacado</a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>© 2026 - SpaceCase. Todos os direitos reservados.</p>
+    <p class="creditos">
+      Desenvolvido por <strong class="criadores">Dilson Rodrigues</strong> • Design por <strong class="criadores">João Herbet</strong>
+    </p>
+  </footer>
+
+  <!-- ===== WHATSAPP FLUTUANTE ===== -->
+  <div class="whatsapp-container">
+    <div class="chat-bubble1" id="chatBubble">
+      <div class="typing-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <a href="https://wa.link/h6nzv0" class="whatsapp" id="whatsappBtn" target="_blank" aria-label="Chat WhatsApp">
+      <img src="img/whats.png" alt="WhatsApp">
+    </a>
+    <span class="badge" id="badge">1</span>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ===== PARTÍCULAS DO HERO =====
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 60 + 10;
+      p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 15 + 10}s;
+        animation-delay: ${Math.random() * 10}s;
+      `;
+      particlesContainer.appendChild(p);
+    }
+
+    // ===== FILTRO DE CATEGORIAS =====
+    function filtrar(btn, categoria) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('[data-categoria]');
+      const grupos = document.querySelectorAll('[data-grupo]');
+
+      if (categoria === 'todos') {
+        cards.forEach(c => c.style.display = '');
+        grupos.forEach(g => g.style.display = '');
+      } else {
+        cards.forEach(c => {
+          c.style.display = c.dataset.categoria === categoria ? '' : 'none';
+        });
+        grupos.forEach(g => {
+          g.style.display = g.dataset.grupo === categoria ? '' : 'none';
+        });
+      }
+    }
+
+    // ===== FADE-UP OBSERVER =====
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+  </script>
+</body>
+</html>
